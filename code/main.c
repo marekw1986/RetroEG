@@ -199,13 +199,17 @@ static void update_disp_meas(void) {
 		{
 			char buffer[32];
             uint16_t* temp = modbus_get_ds18b20_temp();
+            uint16_t fraction = temp[1] & ~MODBUS_DSTEMPL_NEGATIVE;
 			hd44780_gotoxy(1, 0);
 			hd44780_puts("                    ");
 			hd44780_gotoxy(1, 0);
+			if (temp[1] & MODBUS_DSTEMPL_NEGATIVE) hd44780_putc('-');
 			itoa((int16_t)temp[0], buffer, 10);
 			hd44780_puts(buffer);
 			hd44780_putc('.');
-			utoa((uint16_t)temp[1], buffer, 10);
+			if (fraction < 100) hd44780_putc('0');
+			if (fraction < 10) hd44780_putc('0');
+			utoa(fraction, buffer, 10);
 			hd44780_puts(buffer);
 			hd44780_puts(" st. C");
 		}

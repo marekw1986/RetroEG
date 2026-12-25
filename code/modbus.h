@@ -36,6 +36,10 @@ enum modbus_holding_idx {
 #define MODBUS_CMD_SET_TIMEZONE		0x04
 #define MODBUS_CMD_SET_DST          0x05
 
+/* Set in MODBUS_INPUT_DSTEMPL when temperature is between 0 and -1 st. C,
+ * because the integer part is 0 then and can't carry the sign. */
+#define MODBUS_DSTEMPL_NEGATIVE     0x8000
+
 void modbus_init(void) ;
 void modbus_process_frame(void);
 void modbus_set_cpm(void);

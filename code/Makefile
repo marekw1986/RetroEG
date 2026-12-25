@@ -4,8 +4,8 @@ all: ethergeiger.hex
 ethergeiger.hex: a.out
 	bin2hex.py a.out ethergeiger.hex
 
-a.out: interrupt.o vectors.o mc6840.o mos6551.o hd44780.o delay.o m6242.o io.o modbus.o cf.o diskio.o ff.o bus8255.o onewire.o ds18b20.o i2c.o main.o 
-	ld65 -C ./lib/ethergeiger.cfg -m main.map interrupt.o vectors.o mc6840.o mos6551.o hd44780.o delay.o m6242.o io.o modbus.o cf.o diskio.o ff.o bus8255.o onewire.o ds18b20.o i2c.o main.o ./lib/ethergeiger.lib	
+a.out: interrupt.o vectors.o mc6840.o mos6551.o hd44780.o delay.o m6242.o io.o modbus.o cf.o diskio.o ff.o bus8255.o onewire.o owbits.o ds18b20.o i2c.o main.o 
+	ld65 -C ./lib/ethergeiger.cfg -m main.map interrupt.o vectors.o mc6840.o mos6551.o hd44780.o delay.o m6242.o io.o modbus.o cf.o diskio.o ff.o bus8255.o onewire.o owbits.o ds18b20.o i2c.o main.o ./lib/ethergeiger.lib	
 
 main.s: main.c
 	cc65 -t none -O --cpu 65c02 main.c
@@ -69,6 +69,9 @@ onewire.s: onewire.c
 	cc65 -t none -O --cpu 65c02 onewire.c	
 onewire.o: onewire.s
 	ca65 --cpu 65c02 onewire.s
+
+owbits.o: owbits.s
+	ca65 --cpu 65c02 owbits.s
 	
 ds18b20.s: ds18b20.c
 	cc65 -t none -O --cpu 65c02 ds18b20.c	

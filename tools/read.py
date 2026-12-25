@@ -54,8 +54,9 @@ def read_inputs(client):
     cfres = regs[MODBUS_INPUT_CFRES]
 
     temp_int = int16(dsh)
-    temp_frac = dsl
-    if temp_int < 0:
+    temp_frac = dsl & 0x7FFF
+    # Bit 15 of the fraction carries the sign when the integer part is 0
+    if temp_int < 0 or dsl & 0x8000:
         temp_str = f"-{abs(temp_int)}.{temp_frac:03d}"
     else:
         temp_str = f"{temp_int}.{temp_frac:03d}"

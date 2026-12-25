@@ -277,7 +277,8 @@ volatile uint16_t* modbus_get_sivert(void) {
 
 void modbus_set_ds18b20_temp(int32_t val) {
 	int16_t integer = val / 1000;
-	uint16_t fraction = abs(val % 1000);
+	uint16_t fraction = abs((int)(val % 1000));
+	if (val < 0 && integer == 0) fraction |= MODBUS_DSTEMPL_NEGATIVE;
     input[MODBUS_INPUT_DSTEMPH] = (uint16_t)integer;
     input[MODBUS_INPUT_DSTEMPL] = (uint16_t)fraction;
     input[MODBUS_INPUT_DSTEMP_TIMEH] = (uint16_t)(timestamp >> 16);
